@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathptmx,tgtermes}
+\usepackage[left=26mm,right=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{microtype,xcolor}
+\definecolor{ink}{HTML}{162B3E}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{muted}{HTML}{4A6072}
+\usepackage[colorlinks,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A degree-nine counterexample to the Schlickewei--Viola conjecture},
+pdfauthor={Letian Cheng},pdfsubject={Generalized Vandermonde determinants and recurrence sequences}}
+\pagestyle{empty}
+\setlength{\parskip}{3.6pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\newcommand{\sect}[2]{\par\medskip\phantomsection\addcontentsline{toc}{section}{#1. #2}%
+ \noindent{\large\bfseries\color{ink}#1\enspace #2}\par\nobreak}
+\newcommand{\lead}[1]{\par\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\refitem}[2]{\par\noindent\hangindent=2.8em\hangafter=1\makebox[2.8em][l]{\color{teal}#1}#2}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\begin{center}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink}A degree-nine counterexample to the\\
+Schlickewei--Viola conjecture\par}
+\vspace{6pt}
+{\large Letian Cheng}\qquad{\small\color{muted}17 December 2026}
+\end{center}
+\begin{quotation}\small\noindent
+\textbf{Abstract.} We construct nine conjugate algebraic integers for which a normalized
+generalized Vandermonde determinant vanishes at infinitely many exponent tuples,
+even though every cofactor is nonzero. The construction multiplies a shift of
+Berstel's cubic recurrence by a second cubic recurrence. A calculation modulo 199
+certifies a full arithmetic progression of shifts. This disproves the finiteness
+conjecture of Schlickewei and Viola.
+\end{quotation}
+
+\sect{1}{The question and a family of counterexamples}
+\noindent
+For fixed nonzero elements $\alpha_1,\ldots,\alpha_k$ of a characteristic-zero field, let
+$M=(\alpha_j^{t_i})_{1\le i,j\le k}$ with $t_1=0$ and $t_i\in\Z$.
+Assume that no quotient of two distinct indexed bases is a root of unity.
+Schlickewei and Viola [SV, p.~124] conjectured that only finitely many tuples
+$(t_2,\ldots,t_k)$ give a singular $M$ for which deleting any one row or any one
+column leaves rank $k-1$. Waldschmidt lists this as Conjecture 1.5 in [W].
+
+\lead{Theorem.}
+Fix any integer $a=206+398h$ with $h\ge0$ integral. Let $u_1,u_2,u_3$ and
+$v_1,v_2,v_3$ be the roots, respectively, of
+\[
+ f(X)=X^3-2X^2+4X-4,\qquad g(Y)=Y^3-aY+6 .
+\]
+The nine numbers $\alpha_{ij}=u_i v_j$ are the conjugates of a degree-nine algebraic
+integer and have no root-of-unity quotients between distinct indices.
+For every $n=4+198m$ with $m\ge0$ integral, the matrix $M_n$ with these columns
+and ordered row exponents
+\[
+ T_n=(0,1,3,n,n+1,n+4,n+6,n+13,n+52)
+\]
+has determinant zero and all $81$ cofactors nonzero.
+In particular a single choice $a=206$ gives infinitely many strictly increasing tuples.
+
+\lead{An explicit polynomial.}
+For $a=206$ one can equivalently take the nine roots of
+\[
+\begin{aligned}
+ P(Z)={}&Z^9+824Z^7-24Z^6+19\,776Z^4-139\,868\,480Z^3\\
+       &\quad+8\,147\,712Z^2-474\,624Z+13\,824 .
+\end{aligned}
+\]
+Indeed, grouping the roots by $i$ gives
+$P(Z)=\prod_i(Z^3-206u_i^2 Z+6u_i^3)$.
+The family also yields distinct base sets as $a$ varies, since
+$\sum_{i,j}(u_iv_j)^2=(-4)(2a)=-8a$.
+
+\sect{2}{The nine bases}
+\noindent
+The reduction of $f$ modulo 3 has no root, so $f$ is irreducible over $\Q$.
+Since $f'$ is positive on $\mathbb R$, the roots consist of a positive real root
+$r$ and a conjugate pair of modulus $s$. We have $rs^2=4$ and $r\ne s$.
+Indeed, $r^3=4$ and $f(r)=0$ together would give $r=2$, a contradiction.
+The cubic $g$ is Eisenstein at 2. Its discriminant $4a^3-972$ is positive,
+so all three roots are real. Their moduli are distinct since an opposite pair
+would force the third root to vanish.
+
+The splitting field of $f$ has group $S_3$ by transitivity and complex conjugation.
+Its only proper nontrivial Galois subfield is imaginary quadratic.
+The splitting field of $g$ is totally real, so the two Galois fields intersect
+in $\Q$. Thus the two root actions are independent.
+If $i\ne i'$, send $u_i,u_{i'}$ first to the conjugate pair and then to a pair
+containing $r$, keeping every $v_j$ fixed. The two resulting moduli of
+$\alpha_{ij}/\alpha_{i'j'}$ differ, ruling out a root of unity.
+For $i=i'$ use the distinct moduli of the $v_j$. The products are therefore
+distinct and form one Galois orbit. They are integral since both cubics are monic.
+
+\newpage
+\sect{3}{A dependence from two cubic recurrences}
+\noindent
+For all integers $t$ put
+\[
+ A_t=\sum_{i=1}^3\frac{u_i^t}{f'(u_i)},\qquad
+ B_t=\sum_{j=1}^3\frac{v_j^t}{g'(v_j)} .
+\]
+For $t\ge0$, Lagrange interpolation identifies $A_t$ with the coefficient of
+$X^2$ in the remainder of $X^t$ modulo $f$. Indeed, the interpolation polynomial
+is $\sum_i u_i^t f(X)/((X-u_i)f'(u_i))$. The same identity holds for $B_t$ and $g$.
+Since $Y^3\equiv aY-6\bmod g$, we get $B_0=B_1=B_3=0$.
+
+The sequence $A$ is Berstel's example, recorded by Picon [P, p.~49].
+It starts with $0,0,1$ and satisfies $A_{t+3}=2A_{t+2}-4A_{t+1}+4A_t$.
+We only need its six zeros at the indices in $J=\{0,1,4,6,13,52\}$.
+The following remainders can be checked by iterating the same recurrence,
+starting with $1,X,X^2$.
+\[
+\begin{array}{c|r@{\quad}r@{\quad}r@{\quad}r@{\quad}r@{\quad}r}
+j &0&1&4&6&13&52\\ \hline
+\rule{0pt}{2.5ex}[1]\,(X^j\bmod f)&1&0&8&-16&1024&-3\,539\,053\,051\,904\\
+{}[X]\,(X^j\bmod f)&0&1&-4&16&-768&2\,731\,599\,200\,256\\
+{}[X^2]\,(X^j\bmod f)&0&0&0&0&0&0
+\end{array}
+\]
+Here $[1]$ denotes the constant coefficient. To shift the six prescribed zeros
+of $A$ while keeping the three zeros of $B$ fixed, take the vector $w(n)$ with entries
+\[
+ w_{ij}(n)=\frac{u_i^{-n}}{f'(u_i)g'(v_j)} .
+\]
+Its pairing with row $t$ factors as
+\[
+ \sum_{i,j}(u_iv_j)^t w_{ij}(n)=A_{t-n}B_t.
+\]
+This vanishes for $t\in\{0,1,3\}$ by the second factor and for $t\in n+J$
+by the first. Hence $M_n$ is singular for every $n\ge4$.
+
+\sect{4}{A certificate for all the cofactors}
+\noindent
+Reduce the algebraic integers at any prime above 199 in the joint splitting
+field. Modulo 199, $a\equiv7$, and the roots of the reduced cubics are
+$(50,156,194)$ and $(1,2,-3)$, respectively. Both triples have distinct entries,
+so we may label the roots to match these reductions. In lexicographic order
+the reduced bases are
+\[
+ b=(50,100,49,156,113,129,194,189,15).
+\]
+All are nonzero in $\F_{199}$. For $n\equiv4\pmod{198}$, Fermat's theorem
+therefore gives the same reduced matrix $D=(b_j^t)_{t\in T_4,\,1\le j\le9}$,
+where $T_4=(0,1,3,4,5,8,10,17,56)$.
+
+The following data certify its rank and its two kernels. Direct multiplication
+gives $DR=0$ and $L\tr D=0$ for
+\[
+\begin{aligned}
+ R\tr&=(128,17,54,155,75,168,194,4,1),\\
+ L\tr&=(188,23,41,60,18,26,184,94,1).
+\end{aligned}
+\]
+In the leading $8\times8$ block, interchange rows 3 and 4 and eliminate
+below each pivot without rescaling rows. The pivots are
+$1,50,184,143,12,42,170,173$.
+The negative of their product is $18$ in $\F_{199}$, so $D$ has rank eight.
+
+The columns and rows of $\operatorname{adj}(D)$ lie in the right and left
+kernels, respectively. Both kernels are one-dimensional, and $R_9=L_9=1$.
+The last diagonal cofactor gives $\operatorname{adj}(D)=18RL\tr$.
+Every entry is nonzero. A zero cofactor in characteristic zero would
+remain zero on reduction.\nobreak\hfill$\square$
+
+\newpage
+\sect{5}{How often the rank condition holds}
+\noindent
+For each fixed $a$ in the theorem, every cofactor of $M_n$ is nonzero for
+all sufficiently large integers $n$. This strengthening uses the classical
+Skolem--Mahler--Lech theorem in the form recalled in [SV, p.~125].
+The explicit progression in the theorem does not require this result.
+
+To see this, first observe that the multiplicative group generated by all six
+roots $u_i,v_j$ is torsion-free. Suppose
+\[
+ \zeta=\prod_{i=1}^3 u_i^{e_i}\prod_{j=1}^3 v_j^{d_j}
+ \qquad(e_i,d_j\in\Z)
+\]
+is a root of unity. Permute the $u_i$ while fixing the $v_j$ and take
+absolute values. Each time the result is 1. As $r\ne s$, assigning the real
+root to each index in turn forces $e_1=e_2=e_3=e$, say.
+Now $\zeta=4^e\prod_j v_j^{d_j}$ is real, hence $\zeta=\pm1$.
+The transitive Galois group of $g$ contains a three-cycle. Multiplying this
+last identity over its three powers gives
+\[
+ \zeta^3=4^{3e}(-6)^{d_1+d_2+d_3}.
+\]
+The valuation at 3 forces $d_1+d_2+d_3=0$, and then $\zeta=1$.
+
+On expanding any fixed cofactor and collecting equal bases, its dependence
+on $n$ has the form $\sum_{\gamma} c_\gamma\gamma^n$, with distinct $\gamma$
+in this group and nonzero coefficients. The sum is nonempty since the
+cofactor is nonzero at $n=4$. Distinct bases have no root-of-unity quotient.
+By Skolem--Mahler--Lech such a sum has only finitely many zeros. Taking
+the union of the exceptional sets of the $81$ cofactors proves the assertion.
+
+\sect{6}{Recurrences and sparse polynomials}
+\noindent
+For fixed $a$, the sequences $C^{(n)}_t=A_{t-n}B_t$ are rational-valued
+for $t\in\Z$, by the two reversible rational recurrences.
+Each has minimal order nine since the nine characteristic roots are distinct
+and the coefficients $w_{ij}(n)$ are nonzero. They have the same irreducible
+characteristic polynomial $\prod_{i,j}(Z-u_iv_j)$.
+
+They are pairwise inequivalent under scaling and translation as in [SV, \S 2].
+Indeed, suppose $C^{(n')}_t=cC^{(n)}_{t+\ell}$ for all $t$, where $c\ne0$
+and $\ell\in\Z$. Uniqueness of the exponential expansion gives
+\[
+ u_i^{n-n'}=c(u_iv_j)^\ell\qquad\text{for all }i,j .
+\]
+Varying $j$ forces $\ell=0$ and varying $i$ then forces $n=n'$.
+Thus even a fixed irreducible recurrence admits infinitely many such classes
+with nine zeros satisfying the deletion conditions.
+
+The distinction from [SV, Theorems 1.1 and 2.1] is essential. Their general
+position hypothesis requires all proper minors to be nonzero. Fix $i$ and take the three columns
+$u_iv_j$ with the rows $0,1,3$. The third row equals $au_i^2$ times the
+second row minus $6u_i^3$ times the first, so this $3\times3$ minor vanishes.
+
+\lead{Sparse multiples.}
+Let $P_a$ denote the common characteristic polynomial. For each $n$ in
+the progression, there is, up to scale, a unique polynomial over $\Q$
+supported on $T_n$ and divisible by $P_a$. Indeed, the left kernel of $M_n$
+gives the coefficients of a polynomial vanishing at all nine roots.
+Normalize the leading coefficient to 1. Galois automorphisms permute
+the columns, so uniqueness fixes every coefficient over $\Q$.
+All nine coefficients are nonzero, and no nonzero multiple of $P_a$
+can be supported on a proper subset of $T_n$.
+
+\sect{7}{References}
+{\small
+\refitem{[P]}{P. A. Picon, \href{https://www.numdam.org/item/ITA_1974__8_3_47_0.pdf\#page=4}{Sur les termes nuls d'une suite r\'ecurrente cubique}.
+\emph{RAIRO Informatique th\'eorique} \textbf{8}, R3 (1974), 47--61.}
+\refitem{[SV]}{H. P. Schlickewei and C. Viola, \href{https://doi.org/10.4064/aa-95-2-123-137}{Generalized Vandermonde determinants}.
+\emph{Acta Arith.} \textbf{95} (2000), 123--137.}
+\refitem{[W]}{M. Waldschmidt, \href{https://doi.org/10.17323/1609-4514-2004-4-1-245-305}{Open Diophantine problems}.
+\emph{Mosc. Math. J.} \textbf{4} (2004), 245--305.}
+}
+\par\medskip\noindent{\footnotesize\color{muted}
+\textbf{Draft status.} OpenAI Codex constructed the example and prepared the proof,
+literature search and accompanying \texttt{verify.py} for review by Letian Cheng.
+The argument awaits independent review. No claim of priority is made.}
+\end{document}
