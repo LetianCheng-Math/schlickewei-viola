@@ -32,4 +32,4 @@ The script checks every cofactor modulo 199 and independently verifies the polyn
 
 ## Draft status
 
-OpenAI Codex constructed the example and prepared the proof, literature search and verification code for review by Letian Cheng. The manuscript awaits independent review. No priority claim is made.
+The manuscript awaits independent review. No priority claim is made.
